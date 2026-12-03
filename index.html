@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marcin Sobczak · Sound Design &amp; Audio Code</title>
+  <meta name="description" content="AAA sound designer who turns experiments into products: DSP plugins, Reaper tools, modular synth modules and custom-trained neural audio models.">
+  <meta property="og:title" content="Marcin Sobczak · Sound Design & Audio Code">
+  <meta property="og:description" content="AAA sound designer who turns experiments into products.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="hero wrap">
+  <div class="eyebrow">Sound design · Audio code · Neural audio</div>
+  <h1>Marcin Sobczak</h1>
+  <p class="tagline">AAA sound designer who turns experiments into products.</p>
+  <p class="lede">
+    16 years of shipped game audio, from <em>Outriders</em> and <em>Evil West</em> to <em>Metal Eden</em>.
+    Alongside it I build my own instruments and tools: DSP plugins, Reaper utilities,
+    modules for Cherry Audio Voltage Modular, granular instruments in Pure Data and
+    custom-trained neural audio models.
+  </p>
+  <nav class="links" aria-label="Links">
+    <a href="https://drive.google.com/file/d/1UHyZeJq5moGA47tWUvHTPnZsaamCF7mQ/view?usp=sharing">Demo reel</a>
+    <a href="https://www.linkedin.com/in/marcinsound/">LinkedIn</a>
+    <a href="https://github.com/MartinS9001">GitHub</a>
+    <a href="https://www.glitchhackers.io/">Glitch Hackers</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ===================== FEATURED WORK =====================
+       Each project is one <article class="card">.
+       To add a video:  <div class="media"><video src="assets/xyz.mp4" controls playsinline preload="metadata"></video></div>
+       To add audio:    <div class="media"><audio src="assets/xyz.mp3" controls preload="none"></audio></div>
+       To add an image: <div class="media"><img src="assets/xyz.jpg" alt="..."></div>
+       Put the media block right after the opening <article> tag. -->
+  <section class="wrap" id="work">
+    <h2 class="section-h">Featured work</h2>
+    <div class="grid">
+
+      <article class="card">
+        <div class="kind">Reaper tool · JSFX + Lua</div>
+        <h3>Onset Round-Robin Sampler</h3>
+        <p>
+          A MIDI sampler for REAPER that slices a long take into one-shots by onset detection and
+          cycles through them as round robins. Drop in 20 footsteps, play them as a humanised,
+          no-repeat instrument. Waveform editing, tail crossfades, pitch and gain randomisation,
+          and Media Explorer actions for a fast browse-and-play workflow.
+        </p>
+        <ul class="tags"><li>JSFX</li><li>Lua / ReaScript</li><li>Onset detection</li><li>Game audio workflow</li></ul>
+        <div class="actions">
+          <a href="https://github.com/MartinS9001/ReaJSFX/tree/master/OnsetRRSampler">Code</a>
+          <a href="https://github.com/MartinS9001/ReaJSFX#installation-using-reapack">Install via ReaPack</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="kind">Commercial product</div>
+        <h3>Voltage Modular modules</h3>
+        <p>
+          Modules I designed and coded, released in the Cherry Audio store for the
+          Voltage Modular virtual modular synth platform.
+        </p>
+        <ul class="tags"><li>Modular synthesis</li><li>DSP</li><li>Product design</li></ul>
+        <div class="actions">
+          <a href="https://store.cherryaudio.com/modules">Cherry Audio store</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="kind">Instrument · Pure Data / plugdata</div>
+        <h3>Granular XY-pad instrument</h3>
+        <p>
+          A granular instrument built as a Pure Data patch, played through an XY pad for
+          expressive, hands-on control of texture and motion.
+        </p>
+        <ul class="tags"><li>Pure Data</li><li>plugdata</li><li>Granular synthesis</li></ul>
+      </article>
+
+      <article class="card">
+        <div class="kind">Talk · SuperCollider + FluCoMa</div>
+        <h3>Surfing Thru Latent Spaces</h3>
+        <p>
+          Companion code for my 2025 talk on machine-listening and AI experiments in sound
+          design, so anyone can replicate them at home. Includes an NMF cross-synthesis
+          patch that resynthesises one sound with the spectral material of another.
+        </p>
+        <ul class="tags"><li>SuperCollider</li><li>FluCoMa</li><li>NMF</li><li>Machine listening</li></ul>
+        <div class="actions">
+          <a href="https://github.com/MartinS9001/DD2025_SurfingThruLatentSpaces">Code</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="kind">Neural audio</div>
+        <h3>Custom SFX model (RAVE)</h3>
+        <p>
+          Training a custom RAVE model for sound effects, exploring real-time neural
+          timbre transfer as a sound design tool.
+        </p>
+        <ul class="tags"><li>RAVE</li><li>Python</li><li>Neural synthesis</li></ul>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ===================== LAB ===================== -->
+  <section class="wrap" id="lab">
+    <h2 class="section-h">Lab</h2>
+    <ul class="lab">
+      <li>
+        <a href="https://github.com/MartinS9001/ReaJSFX">ReaJSFX</a>
+        <span>A collection of my audio effects for REAPER written in JSFX: allpass and comb filters, compressor, low-pass filter, reverb, the Grinder, TheDrop and WoodSynth. Installable through ReaPack.</span>
+      </li>
+      <li>
+        <a href="https://github.com/MartinS9001/VSTs">SquashCompressor</a>
+        <span>A compressor plugin of my own, released as VST2 and VST3 builds.</span>
+      </li>
+      <li>
+        <a href="https://github.com/MartinS9001/Processing_sketches">Processing sketches</a>
+        <span>Early generative visual sketches made with code.</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ===================== GAMES ===================== -->
+  <section class="wrap" id="games">
+    <h2 class="section-h">Shipped games</h2>
+    <ul class="credits">
+      <li><b>Metal Eden</b><span>Reikon Games · sound design, re-recording mix</span></li>
+      <li><b>Nobody Wants To Die</b><span>Critical Hit Games · Pixel Games Award for audio</span></li>
+      <li><b>Evil West</b><span>Flying Wild Hog · senior sound design</span></li>
+      <li><b>Outriders</b><span>People Can Fly · sound design</span></li>
+      <li><b>War Hospital</b><span>Brave Lamb Studio · audio lead, concept to release</span></li>
+      <li><b>Sniper: Ghost Warrior 3</b><span>CI Games · senior sound design</span></li>
+    </ul>
+  </section>
+
+  <!-- ===================== WRITING & TALKS ===================== -->
+  <section class="wrap" id="writing">
+    <h2 class="section-h">Writing &amp; talks</h2>
+    <ul class="lab">
+      <li>
+        <a href="https://www.audiokinetic.com/en/community/blog/metal-eden-weapons-sound-design/">Metal Eden: weapons sound design</a>
+        <span>Article on the Audiokinetic blog.</span>
+      </li>
+      <li>
+        <a href="https://www.audiokinetic.com/en/community/blog/everything-all-at-once-mixing-metal-eden/">Everything all at once: mixing Metal Eden</a>
+        <span>Article on the Audiokinetic blog.</span>
+      </li>
+      <li>
+        <a href="https://www.youtube.com/live/Nee3agRUiV8">Wwise Up On Air</a>
+        <span>Featured speaker.</span>
+      </li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="wrap footer">
+  <span>Marcin Sobczak · Based in Poland · Open to remote work</span>
+  <a href="https://www.linkedin.com/in/marcinsound/">Get in touch on LinkedIn</a>
+</footer>
+
+</body>
+</html>
