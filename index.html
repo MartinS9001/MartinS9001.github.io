@@ -27,10 +27,13 @@
     custom-trained neural audio models.
   </p>
   <nav class="links" aria-label="Links">
-    <a href="https://drive.google.com/file/d/1UHyZeJq5moGA47tWUvHTPnZsaamCF7mQ/view?usp=sharing">Demo reel</a>
+    <a href="https://drive.google.com/file/d/1UHyZeJq5moGA47tWUvHTPnZsaamCF7mQ/view?usp=sharing">Sound Design Demo Reel</a>
     <a href="https://www.linkedin.com/in/marcinsound/">LinkedIn</a>
     <a href="https://github.com/MartinS9001">GitHub</a>
     <a href="https://www.glitchhackers.io/">Glitch Hackers</a>
+    <a href="https://monosignals.bandcamp.com/album/echoes">My Bandcamp</a>
+    <!-- TODO: point this at the CV (e.g. upload assets/Marcin_Sobczak_CV.pdf or use a Drive link) -->
+    <a href="assets/Marcin_Sobczak_CV.pdf">CV</a>
   </nav>
 </header>
 
@@ -38,17 +41,25 @@
 
   <!-- ===================== FEATURED WORK =====================
        Each project is one <article class="card">.
-       To add a video:  <div class="media"><video src="assets/xyz.mp4" controls playsinline preload="metadata"></video></div>
-       To add audio:    <div class="media"><audio src="assets/xyz.mp3" controls preload="none"></audio></div>
-       To add an image: <div class="media"><img src="assets/xyz.jpg" alt="..."></div>
-       Put the media block right after the opening <article> tag. -->
+       Video popup: put a YouTube link (any form: watch?v=, youtu.be/, shorts/, embed/)
+       or a bare video ID in the card's data-video attribute, e.g.
+         <article class="card" data-video="https://youtu.be/XXXXXXXXXXX">
+       The card then shows a "Watch video" badge and opens the video in a popup on click.
+       Leave data-video empty ("") and the card stays a plain, non-clickable tile.
+       Inline media (optional), right after the opening <article> tag:
+         <div class="media"><img src="assets/xyz.jpg" alt="..."></div> -->
   <section class="wrap" id="work">
     <h2 class="section-h">Featured work</h2>
     <div class="grid">
 
-      <article class="card">
+      <article class="card" data-video="">
         <div class="kind">Reaper tool · JSFX + Lua</div>
-        <h3>Onset Round-Robin Sampler</h3>
+        <h3>I F* HATE SAMPLERS SAMPLER <span class="aka">(IFHSS)</span></h3>
+        <p>
+          I really f* hated samplers. Why? All of them were lacking in one simple thing:
+          loading a sound was an obstacle on the path to sound design. When I find a cool sound,
+          I want to play it immediately. So&hellip; with some help from Claude, I built my own.
+        </p>
         <p>
           A MIDI sampler for REAPER that slices a long take into one-shots by onset detection and
           cycles through them as round robins. Drop in 20 footsteps, play them as a humanised,
@@ -62,30 +73,36 @@
         </div>
       </article>
 
-      <article class="card">
-        <div class="kind">Commercial product</div>
+      <article class="card" data-video="">
+        <div class="kind">Commercial product · Java</div>
         <h3>Voltage Modular modules</h3>
         <p>
-          Modules I designed and coded, released in the Cherry Audio store for the
-          Voltage Modular virtual modular synth platform.
+          Modules I designed and hand-coded in Java with custom DSP, released in the Cherry Audio
+          store for the Voltage Modular virtual modular synth platform: Dimensions, Perlin Noise,
+          Rezon and Grinder.
         </p>
-        <ul class="tags"><li>Modular synthesis</li><li>DSP</li><li>Product design</li></ul>
+        <ul class="tags"><li>Java</li><li>Custom DSP</li><li>Modular synthesis</li><li>Product design</li></ul>
         <div class="actions">
-          <a href="https://store.cherryaudio.com/modules">Cherry Audio store</a>
+          <a href="https://store.cherryaudio.com/modules/dimensions">Dimensions</a>
+          <a href="https://store.cherryaudio.com/modules/perlin-noise">Perlin Noise</a>
+          <a href="https://store.cherryaudio.com/modules/rezon">Rezon</a>
+          <a href="https://store.cherryaudio.com/modules/grinder">Grinder</a>
+          <a href="https://github.com/MartinS9001/VoltageModular/tree/master/V2.0.10">Code</a>
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-video="">
         <div class="kind">Instrument · Pure Data / plugdata</div>
         <h3>Granular XY-pad instrument</h3>
         <p>
-          A granular instrument built as a Pure Data patch, played through an XY pad for
-          expressive, hands-on control of texture and motion.
+          A playful granular PSOLA patch made in plugdata (Pure Data with a cool interface),
+          played with XY controls. The chain also drives panning and low-pass filters, which
+          makes for cool, almost whooshy effects.
         </p>
-        <ul class="tags"><li>Pure Data</li><li>plugdata</li><li>Granular synthesis</li></ul>
+        <ul class="tags"><li>Pure Data</li><li>plugdata</li><li>Granular synthesis</li><li>PSOLA</li></ul>
       </article>
 
-      <article class="card">
+      <article class="card" data-video="">
         <div class="kind">Talk · SuperCollider + FluCoMa</div>
         <h3>Surfing Thru Latent Spaces</h3>
         <p>
@@ -99,7 +116,7 @@
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" data-video="">
         <div class="kind">Neural audio</div>
         <h3>Custom SFX model (RAVE)</h3>
         <p>
@@ -169,6 +186,66 @@
   <span>Marcin Sobczak · Based in Poland · Open to remote work</span>
   <a href="https://www.linkedin.com/in/marcinsound/">Get in touch on LinkedIn</a>
 </footer>
+
+<!-- Video popup, filled by the script below -->
+<dialog class="video-modal" id="video-modal" aria-label="Project video">
+  <button class="video-close" type="button" aria-label="Close video">&times;</button>
+  <div class="video-frame"></div>
+</dialog>
+
+<script>
+(function () {
+  var modal = document.getElementById('video-modal');
+  var frame = modal.querySelector('.video-frame');
+
+  // Accepts a bare ID or any common YouTube URL form.
+  function youtubeId(value) {
+    value = (value || '').trim();
+    if (/^[\w-]{11}$/.test(value)) return value;
+    var m = value.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/);
+    return m ? m[1] : null;
+  }
+
+  function openVideo(id, title) {
+    var iframe = document.createElement('iframe');
+    iframe.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+    iframe.title = title || 'Project video';
+    iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    iframe.allowFullscreen = true;
+    frame.replaceChildren(iframe);
+    modal.showModal();
+  }
+
+  // Clearing the iframe stops playback when the popup closes.
+  modal.addEventListener('close', function () { frame.replaceChildren(); });
+  modal.querySelector('.video-close').addEventListener('click', function () { modal.close(); });
+  modal.addEventListener('click', function (e) { if (e.target === modal) modal.close(); });
+
+  document.querySelectorAll('.card[data-video]').forEach(function (card) {
+    var id = youtubeId(card.dataset.video);
+    if (!id) return;
+    var title = card.querySelector('h3').textContent.trim();
+    card.classList.add('has-video');
+    card.tabIndex = 0;
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', 'Play video: ' + title);
+    var badge = document.createElement('span');
+    badge.className = 'play-badge';
+    badge.setAttribute('aria-hidden', 'true');
+    badge.textContent = '▶ Watch video';
+    card.insertBefore(badge, card.firstChild);
+
+    card.addEventListener('click', function (e) {
+      if (e.target.closest('a')) return; // links inside the card keep working
+      openVideo(id, title);
+    });
+    card.addEventListener('keydown', function (e) {
+      if (e.target !== card) return;
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openVideo(id, title); }
+    });
+  });
+})();
+</script>
 
 </body>
 </html>
