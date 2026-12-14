@@ -50,16 +50,21 @@ Confirmed so far:
   War Hospital (Brave Lamb; full audio ownership concept to release), Sniper: Ghost Warrior 3 (CI Games).
 - Writing/talks: two Audiokinetic blog articles (weapons, mix), Wwise Up On Air speaker.
 - Repos: ReaJSFX (incl. OnsetRRSampler), VSTs (SquashCompressor), DD2025_SurfingThruLatentSpaces, Processing_sketches.
-- Voltage Modular modules sold in the Cherry Audio store (specific module names/links not added yet).
-- Granular XY-pad instrument in Pure Data/plugdata; RAVE experiments training a custom SFX model.
+- Voltage Modular modules (Java, custom DSP) sold in the Cherry Audio store under the "Weird Sh*t"
+  manufacturer page: Dimensions, Perlin Noise, Rezon, Grinder. Code: VoltageModular repo.
+- Touch Grain: granular PSOLA patch in plugdata with XY controls (repo `TouchGrain`).
+- OnsetRRSampler is now presented as "I F* HATE SAMPLERS SAMPLER (IFHSS)".
+- "Surfing Thru Latent Spaces" was a talk at Digital Dragons 2025 (RAVE + FluCoMa NMF mosaicing);
+  the featured tile links to the slides on Google Drive.
+- RAVE experiments training a custom SFX model.
 
 ## Open TODOs (ask Marcin for the material)
-- [ ] Voltage Modular: names of the modules + direct store links + screenshots. Replace the generic store link.
-- [ ] Granular XY-pad: 30–60 s video of playing it; link to the patch if it can be public.
+- [ ] Voltage Modular: screenshots.
+- [ ] Touch Grain: 30–60 s video of playing it.
 - [ ] RAVE: what it was trained on, a short before/after audio or video, link to code/notebook if public.
-- [ ] "Surfing Thru Latent Spaces": confirm the event name ("DD2025" may be Digital Dragons 2025),
-      add a talk recording or slides if available.
-- [ ] OnsetRRSampler: short screen capture of slicing + playing round robins.
+- [ ] "Surfing Thru Latent Spaces": add a talk recording if one exists.
+- [ ] IFHSS: short screen capture of slicing + playing round robins.
+- [ ] CV button points to `assets/Marcin_Sobczak_CV.pdf`, which is not uploaded yet.
 - [ ] Stable Audio / diffusion project when ready (likely the strongest card for AI-audio roles: put it first).
 - [ ] Optional: hero video loop (5–10 s, muted) or a showreel embed.
 - [ ] Optional: CV as PDF in `assets/` (note: the CV contains phone and email; decide whether it should be public).

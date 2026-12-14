@@ -41,20 +41,19 @@
 
   <!-- ===================== FEATURED WORK =====================
        Each project is one <article class="card">.
-       Video popup: put a YouTube link (any form: watch?v=, youtu.be/, shorts/, embed/)
-       or a bare video ID in the card's data-video attribute, e.g.
-         <article class="card" data-video="https://youtu.be/XXXXXXXXXXX">
-       The card then shows a "Watch video" badge and opens the video in a popup on click.
-       Leave data-video empty ("") and the card stays a plain, non-clickable tile.
+       Whole-tile link: wrap the title in <a class="card-link" href="...">, e.g.
+         <h3><a class="card-link" href="https://...">Title <span class="arrow" aria-hidden="true">&nearr;</span></a></h3>
+       The link then covers the whole tile; buttons in .actions still go to their own links.
+       Leave the title as plain text and the tile is not clickable.
        Inline media (optional), right after the opening <article> tag:
          <div class="media"><img src="assets/xyz.jpg" alt="..."></div> -->
   <section class="wrap" id="work">
     <h2 class="section-h">Featured work</h2>
     <div class="grid">
 
-      <article class="card" data-video="">
+      <article class="card">
         <div class="kind">Reaper tool · JSFX + Lua</div>
-        <h3>I F* HATE SAMPLERS SAMPLER <span class="aka">(IFHSS)</span></h3>
+        <h3><a class="card-link" href="https://github.com/MartinS9001/ReaJSFX#i-f-hate-samplers-sampler-ifhss">I F* HATE SAMPLERS SAMPLER <span class="aka">(IFHSS)</span> <span class="arrow" aria-hidden="true">&nearr;</span></a></h3>
         <p>
           I really f* hated samplers. Why? All of them were lacking in one simple thing:
           loading a sound was an obstacle on the path to sound design. When I find a cool sound,
@@ -73,9 +72,9 @@
         </div>
       </article>
 
-      <article class="card" data-video="">
+      <article class="card">
         <div class="kind">Commercial product · Java</div>
-        <h3>Voltage Modular modules</h3>
+        <h3><a class="card-link" href="https://store.cherryaudio.com/manufacturers/weird-sht">Voltage Modular modules <span class="arrow" aria-hidden="true">&nearr;</span></a></h3>
         <p>
           Modules I designed and hand-coded in Java with custom DSP, released in the Cherry Audio
           store for the Voltage Modular virtual modular synth platform: Dimensions, Perlin Noise,
@@ -91,9 +90,9 @@
         </div>
       </article>
 
-      <article class="card" data-video="">
+      <article class="card">
         <div class="kind">Instrument · Pure Data / plugdata</div>
-        <h3>Granular XY-pad instrument</h3>
+        <h3><a class="card-link" href="https://github.com/MartinS9001/TouchGrain">Touch Grain <span class="arrow" aria-hidden="true">&nearr;</span></a></h3>
         <p>
           A playful granular PSOLA patch made in plugdata (Pure Data with a cool interface),
           played with XY controls. The chain also drives panning and low-pass filters, which
@@ -102,21 +101,23 @@
         <ul class="tags"><li>Pure Data</li><li>plugdata</li><li>Granular synthesis</li><li>PSOLA</li></ul>
       </article>
 
-      <article class="card" data-video="">
-        <div class="kind">Talk · SuperCollider + FluCoMa</div>
-        <h3>Surfing Thru Latent Spaces</h3>
+      <article class="card">
+        <div class="kind">Talk · Digital Dragons 2025</div>
+        <h3><a class="card-link" href="https://docs.google.com/presentation/d/1WPUKtSP0lGjG7k9S7KmlyyeajrkhafHv/edit?usp=sharing">Surfing Thru Latent Spaces <span class="arrow" aria-hidden="true">&nearr;</span></a></h3>
         <p>
-          Companion code for my 2025 talk on machine-listening and AI experiments in sound
-          design, so anyone can replicate them at home. Includes an NMF cross-synthesis
-          patch that resynthesises one sound with the spectral material of another.
+          A creative journey in AI sound design: AI as a collaborator with a human in the loop,
+          using open-source tools only. Part one covers IRCAM's RAVE, real-time neural synthesis
+          for impacts, ambiences, variations and radio sounds, plus what training my own model taught me.
+          Part two covers FluCoMa's NMF mosaicing, which rebuilds a vocal performance out of foley,
+          mech or creature recordings.
         </p>
-        <ul class="tags"><li>SuperCollider</li><li>FluCoMa</li><li>NMF</li><li>Machine listening</li></ul>
+        <ul class="tags"><li>RAVE</li><li>FluCoMa</li><li>NMF mosaicing</li><li>Neural synthesis</li></ul>
         <div class="actions">
           <a href="https://github.com/MartinS9001/DD2025_SurfingThruLatentSpaces">Code</a>
         </div>
       </article>
 
-      <article class="card" data-video="">
+      <article class="card">
         <div class="kind">Neural audio</div>
         <h3>Custom SFX model (RAVE)</h3>
         <p>
@@ -186,66 +187,6 @@
   <span>Marcin Sobczak · Based in Poland · Open to remote work</span>
   <a href="https://www.linkedin.com/in/marcinsound/">Get in touch on LinkedIn</a>
 </footer>
-
-<!-- Video popup, filled by the script below -->
-<dialog class="video-modal" id="video-modal" aria-label="Project video">
-  <button class="video-close" type="button" aria-label="Close video">&times;</button>
-  <div class="video-frame"></div>
-</dialog>
-
-<script>
-(function () {
-  var modal = document.getElementById('video-modal');
-  var frame = modal.querySelector('.video-frame');
-
-  // Accepts a bare ID or any common YouTube URL form.
-  function youtubeId(value) {
-    value = (value || '').trim();
-    if (/^[\w-]{11}$/.test(value)) return value;
-    var m = value.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/);
-    return m ? m[1] : null;
-  }
-
-  function openVideo(id, title) {
-    var iframe = document.createElement('iframe');
-    iframe.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
-    iframe.title = title || 'Project video';
-    iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-    iframe.allowFullscreen = true;
-    frame.replaceChildren(iframe);
-    modal.showModal();
-  }
-
-  // Clearing the iframe stops playback when the popup closes.
-  modal.addEventListener('close', function () { frame.replaceChildren(); });
-  modal.querySelector('.video-close').addEventListener('click', function () { modal.close(); });
-  modal.addEventListener('click', function (e) { if (e.target === modal) modal.close(); });
-
-  document.querySelectorAll('.card[data-video]').forEach(function (card) {
-    var id = youtubeId(card.dataset.video);
-    if (!id) return;
-    var title = card.querySelector('h3').textContent.trim();
-    card.classList.add('has-video');
-    card.tabIndex = 0;
-    card.setAttribute('role', 'button');
-    card.setAttribute('aria-label', 'Play video: ' + title);
-    var badge = document.createElement('span');
-    badge.className = 'play-badge';
-    badge.setAttribute('aria-hidden', 'true');
-    badge.textContent = '▶ Watch video';
-    card.insertBefore(badge, card.firstChild);
-
-    card.addEventListener('click', function (e) {
-      if (e.target.closest('a')) return; // links inside the card keep working
-      openVideo(id, title);
-    });
-    card.addEventListener('keydown', function (e) {
-      if (e.target !== card) return;
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openVideo(id, title); }
-    });
-  });
-})();
-</script>
 
 </body>
 </html>
