@@ -56,15 +56,17 @@ Confirmed so far:
 - OnsetRRSampler is now presented as "I F* HATE SAMPLERS SAMPLER (IFHSS)".
 - "Surfing Thru Latent Spaces" was a talk at Digital Dragons 2025 (RAVE + FluCoMa NMF mosaicing);
   the featured tile links to the slides on Google Drive.
-- RAVE experiments training a custom SFX model.
+- Haze: Csound / Cabbage VST (pitch shifting, reverb, distortion, two LFOs), repo `Csound/Haze`.
+- Squash Compressor: C++ / JUCE feedforward compressor VST (repo `VSTs/MCompressor`).
+- The RAVE tile was removed from Featured work at Marcin's request.
+- Showreel embedded in the hero: YouTube `aQDyPoWvkX8`.
+- CV is public at `assets/Marcin_Sobczak_CV.pdf` (Marcin chose to publish it, phone and email included).
 
 ## Open TODOs (ask Marcin for the material)
 - [ ] Voltage Modular: screenshots.
 - [ ] Touch Grain: 30–60 s video of playing it.
-- [ ] RAVE: what it was trained on, a short before/after audio or video, link to code/notebook if public.
 - [ ] "Surfing Thru Latent Spaces": add a talk recording if one exists.
 - [ ] IFHSS: short screen capture of slicing + playing round robins.
-- [ ] CV button points to `assets/Marcin_Sobczak_CV.pdf`, which is not uploaded yet.
 - [ ] Stable Audio / diffusion project when ready (likely the strongest card for AI-audio roles: put it first).
 - [ ] Optional: hero video loop (5–10 s, muted) or a showreel embed.
 - [ ] Optional: CV as PDF in `assets/` (note: the CV contains phone and email; decide whether it should be public).
