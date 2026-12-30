@@ -8,19 +8,31 @@
   <meta property="og:title" content="Marcin Sobczak · Sound Design & Audio Code">
   <meta property="og:description" content="AAA sound designer who turns experiments into products.">
   <meta property="og:type" content="website">
+  <meta name="theme-color" content="#C2C0C2">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
   <!-- bump ?v= whenever styles.css changes, so browsers don't keep an old copy -->
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
 
-<header class="hero wrap">
+<header class="hero">
+  <!-- decorative line figure, drawn by fold.js; it reacts to the mouse -->
+  <canvas class="fold" aria-hidden="true"></canvas>
+  <div class="wrap">
   <div class="eyebrow">Sound design · Audio code · Neural audio</div>
   <h1>Marcin Sobczak</h1>
   <p class="tagline">AAA sound designer who turns experiments into products.</p>
+  <div class="reel">
+    <iframe src="https://www.youtube-nocookie.com/embed/aQDyPoWvkX8?rel=0"
+            title="Marcin Sobczak showreel" loading="lazy"
+            allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  </div>
+  </div>
+
+<section class="intro wrap" aria-label="About">
   <p class="lede">
     16 years of shipped game audio, from <em>Outriders</em> and <em>Evil West</em> to <em>Metal Eden</em>.
     Alongside it I build my own instruments and tools: DSP plugins, Reaper utilities,
@@ -35,11 +47,7 @@
     <a href="https://monosignals.bandcamp.com/album/echoes">My Bandcamp</a>
     <a href="assets/Marcin_Sobczak_CV.pdf">CV</a>
   </nav>
-  <div class="reel">
-    <iframe src="https://www.youtube-nocookie.com/embed/aQDyPoWvkX8?rel=0"
-            title="Marcin Sobczak showreel" loading="lazy"
-            allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
-  </div>
+</section>
 </header>
 
 <main>
@@ -47,7 +55,7 @@
   <!-- ===================== FEATURED WORK =====================
        Each project is one <article class="card">.
        Whole-tile link: wrap the title in <a class="card-link" href="...">, e.g.
-         <h3><a class="card-link" href="https://...">Title <span class="arrow" aria-hidden="true">&nearr;</span></a></h3>
+         <h3><a class="card-link" href="https://...">Title&nbsp;<span class="arrow" aria-hidden="true">&nearr;</span></a></h3>
        The link then covers the whole tile; buttons in .actions still go to their own links.
        Leave the title as plain text and the tile is not clickable.
        Inline media (optional), right after the opening <article> tag:
@@ -56,15 +64,41 @@
     <h2 class="section-h">Featured work</h2>
     <div class="grid">
 
+      <!-- lead project: full width, video beside the text -->
+      <article class="card lead">
+        <div class="media">
+          <iframe src="https://www.youtube-nocookie.com/embed/G2vadGpuzAg?rel=0"
+                  title="Video demo of the WS Cinematic Glitch LoRA" loading="lazy"
+                  allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        </div>
+        <div class="body">
+          <div class="kind">Neural audio · Stable Audio 3 LoRA</div>
+          <h3><a class="card-link" href="https://huggingface.co/MartinS9001/WS_Cinematic_Glitch_LoRa">WS Cinematic Glitch LoRA&nbsp;<span class="arrow" aria-hidden="true">&nearr;</span></a></h3>
+          <p>
+            A Stable Audio 3 LoRA trained on my own data set, using Underfit by Dadabots.
+            It turns text prompts into glitchy sci-fi sound effects: impacts, one-shots and stingers.
+          </p>
+          <p>
+            The data set includes sounds from my Cinematic Glitch library: a Roland TR-505 run
+            through analog guitar pedals and some weird plugins. Free to download under the MIT license.
+          </p>
+          <ul class="tags"><li>Stable Audio 3</li><li>LoRA training</li><li>Underfit</li><li>Data set building</li></ul>
+          <div class="actions">
+            <a href="https://huggingface.co/MartinS9001/WS_Cinematic_Glitch_LoRa">Download the LoRA</a>
+            <a href="https://weirdshit.gumroad.com/l/cinematic_glitch?layout=profile">Sound library</a>
+          </div>
+        </div>
+      </article>
+
       <article class="card">
         <div class="kind">Reaper tool · JSFX + Lua</div>
-        <h3><a class="card-link" href="https://github.com/MartinS9001/ReaJSFX#i-f-hate-samplers-sampler-ifhss">I F* HATE SAMPLERS SAMPLER <span class="aka">(IFHSS)</span> <span class="arrow" aria-hidden="true">&nearr;</span></a></h3>
+        <h3><a class="card-link" href="https://github.com/MartinS9001/ReaJSFX#i-f-hate-samplers-sampler-ifhss">I F* HATE SAMPLERS SAMPLER <span class="aka">(IFHSS)</span>&nbsp;<span class="arrow" aria-hidden="true">&nearr;</span></a></h3>
         <p>
           I really f* hated samplers. Why? All of them were lacking in one simple thing:
           loading a sound was an obstacle on the path to sound design. When I find a cool sound,
           I want to play it immediately. So&hellip; with some help from Claude, I built my own.
         </p>
-        <p><br>
+        <p>
           A MIDI sampler for REAPER that slices a long take into one-shots by onset detection and
           cycles through them as round robins. Drop in 20 footsteps, play them as a humanised,
           no-repeat instrument. Waveform editing, tail crossfades, pitch and gain randomisation,
@@ -72,14 +106,14 @@
         </p>
         <ul class="tags"><li>JSFX</li><li>Lua / ReaScript</li><li>Onset detection</li><li>Game audio workflow</li></ul>
         <div class="actions">
-          <a href="https://github.com/MartinS9001/ReaJSFX/tree/master/OnsetRRSampler">Code</a>
+          <a href="https://github.com/MartinS9001/ReaJSFX/tree/master/IFHSS">Code</a>
           <a href="https://github.com/MartinS9001/ReaJSFX#installation-using-reapack">Install via ReaPack</a>
         </div>
       </article>
 
       <article class="card">
         <div class="kind">Commercial product · Java</div>
-        <h3><a class="card-link" href="https://store.cherryaudio.com/manufacturers/weird-sht">Voltage Modular modules <span class="arrow" aria-hidden="true">&nearr;</span></a></h3>
+        <h3><a class="card-link" href="https://store.cherryaudio.com/manufacturers/weird-sht">Voltage Modular modules&nbsp;<span class="arrow" aria-hidden="true">&nearr;</span></a></h3>
         <p>
           Modules I designed and hand-coded in Java with custom DSP, released in the Cherry Audio
           store for the Voltage Modular virtual modular synth platform: Dimensions, Perlin Noise,
@@ -97,7 +131,7 @@
 
       <article class="card">
         <div class="kind">Instrument · Pure Data / plugdata</div>
-        <h3><a class="card-link" href="https://github.com/MartinS9001/TouchGrain">Touch Grain <span class="arrow" aria-hidden="true">&nearr;</span></a></h3>
+        <h3><a class="card-link" href="https://github.com/MartinS9001/TouchGrain">Touch Grain&nbsp;<span class="arrow" aria-hidden="true">&nearr;</span></a></h3>
         <p>
           A playful granular PSOLA patch made in plugdata (Pure Data with a cool interface),
           played with XY controls. The chain also drives panning and low-pass filters, which
@@ -108,7 +142,7 @@
 
       <article class="card">
         <div class="kind">VST plugin · Csound / Cabbage</div>
-        <h3><a class="card-link" href="https://github.com/MartinS9001/Csound/tree/main/Haze">Haze <span class="arrow" aria-hidden="true">&nearr;</span></a></h3>
+        <h3><a class="card-link" href="https://github.com/MartinS9001/Csound/tree/main/Haze">Haze&nbsp;<span class="arrow" aria-hidden="true">&nearr;</span></a></h3>
         <p>
           A Csound / Cabbage VST plugin that combines pitch shifting, reverb, distortion
           and two LFOs, for hazy, dreamy effects.
@@ -118,7 +152,7 @@
 
       <article class="card">
         <div class="kind">VST plugin · C++ / JUCE</div>
-        <h3><a class="card-link" href="https://github.com/MartinS9001/VSTs/tree/master/MCompressor">Squash Compressor <span class="arrow" aria-hidden="true">&nearr;</span></a></h3>
+        <h3><a class="card-link" href="https://github.com/MartinS9001/VSTs/tree/master/MCompressor">Squash Compressor&nbsp;<span class="arrow" aria-hidden="true">&nearr;</span></a></h3>
         <p>
           A feedforward compressor plugin written in C++ with JUCE, released as VST2 and VST3 builds.
         </p>
@@ -127,7 +161,7 @@
 
       <article class="card">
         <div class="kind">Talk · Digital Dragons 2025</div>
-        <h3><a class="card-link" href="https://docs.google.com/presentation/d/1WPUKtSP0lGjG7k9S7KmlyyeajrkhafHv/edit?usp=sharing">Surfing Thru Latent Spaces <span class="arrow" aria-hidden="true">&nearr;</span></a></h3>
+        <h3><a class="card-link" href="https://docs.google.com/presentation/d/1WPUKtSP0lGjG7k9S7KmlyyeajrkhafHv/edit?usp=sharing">Surfing Thru Latent Spaces&nbsp;<span class="arrow" aria-hidden="true">&nearr;</span></a></h3>
         <p>
           A creative journey in AI sound design: AI as a collaborator with a human in the loop,
           using open-source tools only. Part one covers IRCAM's RAVE, real-time neural synthesis
@@ -163,8 +197,10 @@
   <section class="wrap" id="games">
     <h2 class="section-h">Shipped games</h2>
     <ul class="credits">
+      <li><b>Valor Mortis</b><span>One More Level · senior sound design</span></li>
       <li><b>Metal Eden</b><span>Reikon Games · sound design, re-recording mix</span></li>
-      <li><b>Nobody Wants To Die</b><span>Critical Hit Games · Pixel Games Award for audio</span></li>
+      <li><b>Nobody Wants To Die</b><span>Critical Hit Games · Pixel Awards Europe, Best Audio</span></li>
+      <li><b>Tainted Grail: The Fall of Avalon</b><span>Awaken Realms · creature and enemy sound design</span></li>
       <li><b>Evil West</b><span>Flying Wild Hog · senior sound design</span></li>
       <li><b>Outriders</b><span>People Can Fly · sound design</span></li>
       <li><b>War Hospital</b><span>Brave Lamb Studio · audio lead, concept to release</span></li>
@@ -176,6 +212,10 @@
   <section class="wrap" id="writing">
     <h2 class="section-h">Writing &amp; talks</h2>
     <ul class="lab">
+      <li>
+        <a href="https://www.audiokinetic.com/en/community/blog/behind-the-sound-of-valor-mortis-firearms-and-creatures-vocals/">Behind the Sound of Valor Mortis: Firearms and Creature Vocals</a>
+        <span>Article on the Audiokinetic blog.</span>
+      </li>
       <li>
         <a href="https://www.audiokinetic.com/en/community/blog/metal-eden-weapons-sound-design/">Metal Eden: weapons sound design</a>
         <span>Article on the Audiokinetic blog.</span>
@@ -197,6 +237,8 @@
   <span>Marcin Sobczak · Based in Poland · Open to remote work</span>
   <a href="https://www.linkedin.com/in/marcinsound/">Get in touch on LinkedIn</a>
 </footer>
+
+<script src="fold.js?v=6"></script>
 
 </body>
 </html>

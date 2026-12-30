@@ -23,9 +23,21 @@ Priorities, in order:
 ## Structure
 - `index.html`: the whole page. Sections: hero, Featured work (`#work`), Lab (`#lab`),
   Shipped games (`#games`), Writing & talks (`#writing`), footer.
-- `styles.css`: design tokens at the top (`:root`). Palette and fonts match Marcin's CV:
-  dark ground, amber accent `#D98A2B`, Inter for text, JetBrains Mono for labels.
+- `styles.css`: design tokens at the top (`:root`). The look is the Weird Sh*t identity
+  (private repo `WEIRD_SH-T_Workflows`, `brand/`), shared with the `_WS` versions of Marcin's CV. See "Style" below.
+- `fold.js`: the interactive line figure behind the showreel (small, no dependencies; the only script).
 - `assets/`: media (video, audio, images) and the favicon.
+
+## Style
+- Colours: paper `#C2C0C2`, ink `#1A1A1E`, deep `#24323E`, signal blue `#346286`. Text is ink or deep only;
+  signal is for lines. No second accent, glow, shadow, gradient or rounded corners.
+- Three voices: Inter Light for names and headings, Times italic for ideas (tagline, asides, credits),
+  JetBrains Mono for labels and links. Paragraphs stay upright Inter so they read easily.
+- Zones are separated by one hairline, not boxes. Only things you can click get an ink border.
+- One line figure: the ProcessA003 fold, drawn live by `fold.js` behind the hero, down to the
+  "Featured work" divider, and bent by the mouse.
+  The showreel is the spotlight: the figure stays quieter than the video, dims while the pointer is over it,
+  and stands still for visitors who prefer reduced motion.
 
 ## How to add or edit a project
 Each featured project is one `<article class="card">` in `#work`. Copy an existing one.
@@ -46,9 +58,11 @@ Media guidelines:
 Only state things Marcin has confirmed. When unsure, ask him instead of guessing.
 Confirmed so far:
 - Games: Metal Eden (Reikon; sound design + re-recording mix), Nobody Wants To Die (Critical Hit;
-  Pixel Games Award for audio), Evil West (Flying Wild Hog), Outriders (People Can Fly),
-  War Hospital (Brave Lamb; full audio ownership concept to release), Sniper: Ghost Warrior 3 (CI Games).
-- Writing/talks: two Audiokinetic blog articles (weapons, mix), Wwise Up On Air speaker.
+  winner, Pixel Awards Europe 2025, Best Audio), Evil West (Flying Wild Hog), Outriders (People Can Fly),
+  War Hospital (Brave Lamb; full audio ownership concept to release), Sniper: Ghost Warrior 3 (CI Games),
+  Valor Mortis (One More Level; senior sound designer, released 10.2026),
+  Tainted Grail: The Fall of Avalon (Awaken Realms; contract, additional creatures and enemies, released 05.2025).
+- Writing/talks: three Audiokinetic blog articles (Metal Eden weapons, Metal Eden mix, Valor Mortis firearms and creature vocals), Wwise Up On Air speaker.
 - Repos: ReaJSFX (incl. OnsetRRSampler), VSTs (SquashCompressor), DD2025_SurfingThruLatentSpaces, Processing_sketches.
 - Voltage Modular modules (Java, custom DSP) sold in the Cherry Audio store under the "Weird Sh*t"
   manufacturer page: Dimensions, Perlin Noise, Rezon, Grinder. Code: VoltageModular repo.
@@ -58,6 +72,9 @@ Confirmed so far:
   the featured tile links to the slides on Google Drive.
 - Haze: Csound / Cabbage VST (pitch shifting, reverb, distortion, two LFOs), repo `Csound/Haze`.
 - Squash Compressor: C++ / JUCE feedforward compressor VST (repo `VSTs/MCompressor`).
+- WS Cinematic Glitch LoRA: Stable Audio 3 (SA3-Medium) LoRA trained on Marcin's own data set with Underfit by Dadabots;
+  the data set includes sounds from the Cinematic Glitch library (Gumroad: TR-505 through analog pedals and plugins).
+  MIT, on Hugging Face; video `G2vadGpuzAg`. It is the lead project (`<article class="card lead">`, full width, video beside text).
 - The RAVE tile was removed from Featured work at Marcin's request.
 - Showreel embedded in the hero: YouTube `aQDyPoWvkX8`.
 - CV is public at `assets/Marcin_Sobczak_CV.pdf` (Marcin chose to publish it, phone and email included).
@@ -67,14 +84,14 @@ Confirmed so far:
 - [ ] Touch Grain: 30–60 s video of playing it.
 - [ ] "Surfing Thru Latent Spaces": add a talk recording if one exists.
 - [ ] IFHSS: short screen capture of slicing + playing round robins.
-- [ ] Stable Audio / diffusion project when ready (likely the strongest card for AI-audio roles: put it first).
+- [x] Stable Audio / diffusion project: added as the lead project.
 - [ ] Optional: hero video loop (5–10 s, muted) or a showreel embed.
 - [ ] Optional: CV as PDF in `assets/` (note: the CV contains phone and email; decide whether it should be public).
 - [ ] Optional: custom domain (add a `CNAME` file + DNS records), e.g. a subdomain of glitchhackers.io.
 - [ ] Optional: Open Graph image (`assets/og.png`, 1200×630) and `<meta property="og:image">`.
 
 ## Conventions
-- Plain HTML + CSS. Keep it a single page unless a project clearly needs its own page
+- Plain HTML + CSS, plus `fold.js`. Keep it a single page unless a project clearly needs its own page
   (then create `projects/NAME.html` reusing `styles.css`).
 - Keep copy short and concrete: what it is → what it does → what Marcin built → link.
 - British/American spelling: keep consistent with the existing text.

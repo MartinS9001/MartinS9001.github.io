@@ -1,169 +1,154 @@
-/* Palette and type match the CV: dark ground, amber accent, Inter + JetBrains Mono */
+/* Weird Sh*t identity: grey paper, ink text, one blue for lines. Same look as the _WS CVs. */
 :root {
-  --bg: #121212;
-  --surface: #1a1a19;
-  --surface-hi: #201f1d;
-  --line: #2e2c28;
-  --text: #f2f0ec;
-  --text-dim: #a8a49c;
-  --text-faint: #6f6b64;
-  --accent: #d98a2b;
-  --accent-soft: rgba(217, 138, 43, 0.12);
-  --pill: #c98a3c;
-  --radius: 12px;
-  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --paper: #c2c0c2;
+  --paper-light: #d8d6d8;
+  --signal: #346286;                  /* lines only, never small text */
+  --deep: #24323e;                    /* labels and secondary text */
+  --ink: #1a1a1e;
+  --head: 36px;                       /* section heading, down to its divider */
+  --hair: rgba(26, 26, 30, 0.45);
+  --sans: "Inter", "Helvetica Neue", Arial, sans-serif;           /* names */
+  --serif: "Times New Roman", Times, serif;                       /* ideas, always italic */
+  --mono: "JetBrains Mono", "Courier New", ui-monospace, monospace; /* labels */
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; background: var(--paper); }
 
 body {
-  background: var(--bg);
-  color: var(--text);
+  color: var(--ink);
   font-family: var(--sans);
   font-size: 16px;
   line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
 }
 
 a { color: inherit; }
+a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
 .wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 24px; }
 
-/* ---------- hero ---------- */
-.hero { padding-top: 96px; padding-bottom: 72px; }
-
+/* ---------- system voice ---------- */
 .eyebrow,
 .section-h,
 .kind {
   font-family: var(--mono);
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
+  color: var(--deep);
 }
 
-.eyebrow { color: var(--accent); font-size: 12px; font-weight: 500; margin-bottom: 20px; }
+/* ---------- hero: name, line, showreel. The reel is the spotlight ---------- */
+.hero { position: relative; padding-top: 48px; }
 
-h1 { font-size: clamp(40px, 7vw, 72px); font-weight: 700; line-height: 1.02; letter-spacing: -0.02em; }
+.eyebrow { font-size: 12px; margin-bottom: 18px; }
+
+h1 { font-size: clamp(44px, 7vw, 80px); font-weight: 300; line-height: 0.98; letter-spacing: -0.04em; }
 
 .tagline {
-  font-size: clamp(20px, 2.6vw, 28px);
-  font-weight: 600;
-  line-height: 1.3;
-  margin-top: 18px;
-  max-width: 22em;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(22px, 2.4vw, 28px);
+  line-height: 1.25;
+  margin-top: 12px;
+  text-wrap: balance;
 }
 
-.lede { color: var(--text-dim); font-size: 17px; margin-top: 18px; max-width: 40em; }
-.lede em { color: var(--text); font-style: normal; }
+/* fold.js draws here, behind everything, from the top of the page to the "Featured work" divider */
+.fold { position: absolute; z-index: -1; top: 0; left: 0; width: 100%; height: calc(100% + var(--head)); pointer-events: none; }
 
-.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+.reel { margin-top: 32px; aspect-ratio: 16 / 9; background: var(--ink); }
+.reel iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+.intro { padding-top: 96px; padding-bottom: 80px; }
+.lede { font-size: 18px; max-width: 42em; }
+.lede em { font-style: normal; font-weight: 600; }
+
+/* an ink border means you can click it; hover inverts, like the plugin buttons */
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 .links a,
 .actions a {
   font-family: var(--mono);
   font-size: 13px;
   font-weight: 500;
   text-decoration: none;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 8px 16px;
-  transition: border-color .15s, color .15s, background .15s;
+  border: 1px solid var(--ink);
+  background: var(--paper);           /* solid, so the lines stop at the button edge */
+  padding: 8px 14px;
+  transition: background .08s, color .08s;
 }
+.links a:first-child,
 .links a:hover,
-.actions a:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
-.links a:first-child { border-color: var(--accent); color: var(--accent); }
-
-.reel {
-  margin-top: 40px;
-  aspect-ratio: 16 / 9;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  overflow: hidden;
-  background: #000;
-}
-.reel iframe { display: block; width: 100%; height: 100%; border: 0; }
+.actions a:hover { background: var(--ink); color: var(--paper-light); }
+.links a:first-child:hover { background: var(--paper); color: var(--ink); }
 
 /* ---------- sections ---------- */
-main > section.wrap { margin-top: 24px; margin-bottom: 72px; }
+main > section.wrap { margin-bottom: 88px; }
 
-.section-h {
-  color: var(--text);
-  font-size: 13px;
-  font-weight: 600;
-  padding-bottom: 14px;
-  margin-bottom: 28px;
-  border-bottom: 1px solid var(--line);
-}
+.section-h { color: var(--ink); font-size: 13px; line-height: 21px; height: var(--head); border-bottom: 1px solid var(--ink); }
 
-/* ---------- project cards ---------- */
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+/* ---------- projects: hairlines, not cards ---------- */
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; }
 
 .card {
   position: relative;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 24px;
+  padding: 28px 0 32px;
+  border-bottom: 1px solid var(--hair);
   display: flex;
   flex-direction: column;
-  transition: border-color .15s, background .15s;
 }
-.card:hover { border-color: #45413a; background: var(--surface-hi); }
 
-/* whole-tile link: the title link stretches over the card; .actions buttons sit above it */
+/* whole-tile link: the title link stretches over the tile; .actions buttons sit above it */
 .card-link { color: inherit; text-decoration: none; }
-.card-link::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+.card-link::after { content: ""; position: absolute; inset: 0; }
 .card-link:focus-visible { outline: none; }
-.card-link:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 2px; }
-.card:has(.card-link):hover { border-color: var(--accent); }
-.card:has(.card-link):hover .card-link { color: var(--accent); }
-.card .arrow { color: var(--accent); font-weight: 500; }
+.card-link:focus-visible::after { outline: 2px solid var(--ink); outline-offset: 4px; }
+.card:has(.card-link):hover { border-bottom-color: var(--ink); }
+.card:has(.card-link):hover .card-link { text-decoration: underline; text-decoration-color: var(--signal); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.card .arrow { font-family: var(--mono); font-size: .7em; }
 .card .actions { position: relative; z-index: 1; }
 
-.card .media { margin: -24px -24px 20px; border-radius: var(--radius) var(--radius) 0 0; overflow: hidden; background: #000; }
+.card .media { position: relative; z-index: 1; margin-bottom: 20px; border: 1px solid var(--signal); }
+.card .media iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: var(--ink); }
 .card .media video,
 .card .media img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-.card .media audio { display: block; width: 100%; padding: 16px; background: var(--surface-hi); }
+.card .media audio { display: block; width: 100%; padding: 12px; }
 
-.kind { color: var(--accent); font-size: 11px; font-weight: 500; margin-bottom: 10px; }
-.card h3 { font-size: 20px; font-weight: 600; line-height: 1.25; margin-bottom: 10px; }
-.card h3 .aka { color: var(--text-faint); font-weight: 500; }
-.card p { color: var(--text-dim); font-size: 15px; }
+.kind { font-size: 11px; letter-spacing: 0.1em; margin-bottom: 12px; }
+.card h3 { font-size: 27px; font-weight: 300; line-height: 1.12; letter-spacing: -0.025em; margin-bottom: 14px; }
+.card p { font-size: 15.5px; }
 .card p + p { margin-top: 12px; }
 
-.tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
-.tags li {
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--pill);
-  border: 1px solid rgba(201, 138, 60, 0.45);
-  border-radius: 999px;
-  padding: 3px 10px;
-}
+/* the lead project spans both columns, on the same column lines as the rest */
+.card.lead { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; align-items: start; }
+.card.lead .media { margin-bottom: 0; }
 
-.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 20px; }
-.actions a { font-size: 12px; padding: 6px 14px; }
+/* tags only show something, so they get no border */
+.tags { list-style: none; display: flex; flex-wrap: wrap; margin-top: 16px; font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--deep); }
+.tags li:not(:last-child)::after { content: "·"; margin: 0 8px; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 22px; }
+.actions a { font-size: 12px; padding: 5px 11px; }
 
 /* ---------- lab / writing lists ---------- */
-.lab { list-style: none; display: grid; gap: 2px; }
+.lab { list-style: none; }
 .lab li {
   display: grid;
-  grid-template-columns: minmax(200px, 280px) 1fr;
-  gap: 24px;
-  padding: 16px 0;
-  border-bottom: 1px solid var(--line);
+  grid-template-columns: minmax(200px, 300px) 1fr;
+  gap: 32px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--hair);
 }
-.lab li:last-child { border-bottom: none; }
-.lab a { font-weight: 600; text-decoration: none; }
-.lab a:hover { color: var(--accent); }
-.lab span { color: var(--text-dim); font-size: 15px; }
+.lab a { font-weight: 600; text-decoration: underline; text-decoration-color: var(--signal); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.lab a:hover { text-decoration-thickness: 2px; }
+.lab span { font-size: 15.5px; }
 
 /* ---------- credits ---------- */
-.credits { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px 32px; }
-.credits li { display: flex; flex-direction: column; padding: 12px 0; border-bottom: 1px solid var(--line); }
-.credits b { font-weight: 600; }
-.credits span { color: var(--text-dim); font-size: 14px; }
+.credits { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); column-gap: 32px; }
+.credits li { display: flex; flex-direction: column; padding: 18px 0; border-bottom: 1px solid var(--hair); }
+.credits b { font-size: 21px; font-weight: 300; letter-spacing: -0.02em; line-height: 1.3; }
+.credits span { font-family: var(--serif); font-style: italic; font-size: 17px; line-height: 1.35; color: var(--deep); }
 
 /* ---------- footer ---------- */
 .footer {
@@ -171,20 +156,29 @@ main > section.wrap { margin-top: 24px; margin-bottom: 72px; }
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 12px;
-  padding-top: 32px;
+  padding-top: 8px;
   padding-bottom: 56px;
-  border-top: 1px solid var(--line);
-  color: var(--text-faint);
+  color: var(--deep);
   font-family: var(--mono);
   font-size: 12px;
+  font-weight: 500;
 }
-.footer a { color: var(--accent); text-decoration: none; }
-.footer a:hover { text-decoration: underline; }
+.footer a { text-decoration-color: var(--signal); text-underline-offset: 4px; }
 
-/* ---------- small screens ---------- */
-@media (max-width: 640px) {
+/* ---------- smaller screens ---------- */
+@media (max-width: 720px) {
   .wrap { padding: 0 16px; }
-  .hero { padding-top: 64px; padding-bottom: 48px; }
-  .grid { grid-template-columns: 1fr; }
+  .hero { padding-top: 40px; }
+  .intro { padding-top: 72px; padding-bottom: 56px; }
+  .eyebrow { font-size: 11px; letter-spacing: 0.06em; }
+  .grid,
+  .card.lead { grid-template-columns: minmax(0, 1fr); }
+  .card.lead .media { margin-bottom: 20px; }
   .lab li { grid-template-columns: 1fr; gap: 4px; }
+  main > section.wrap { margin-bottom: 64px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .links a, .actions a { transition: none; }
 }
