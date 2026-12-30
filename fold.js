@@ -5,12 +5,18 @@
      up / down     drift per copy, which stretches it
      movement      a little more ink, which settles again
    Near and over the reel the lines dim, so the video keeps the spotlight.
-   Touch screens have no hover, so there scrolling moves it. Nothing runs while nothing changes. */
+   Touch screens get one still drawing that CSS slides on scroll (.fold.drift in styles.css).
+   Never redraw on scroll: it makes phones stutter. Nothing runs while nothing changes. */
 (() => {
-  const canvas = document.querySelector(".fold");
+  const box = document.querySelector(".fold");
+  const canvas = box && box.querySelector("canvas");
   const reel = document.querySelector(".reel");
   const ctx = canvas && canvas.getContext("2d");
   if (!ctx) return;
+
+  // some touch phones claim to hover, so ask for a precise pointer too
+  const mouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (!mouse) box.classList.add("drift");
 
   const COPIES = 116;
   const EASE_MS = 420;            // higher = slower, more patient
@@ -77,7 +83,7 @@
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     w = canvas.clientWidth;
     h = canvas.clientHeight;
-    stage = reel.getBoundingClientRect().bottom - canvas.getBoundingClientRect().top + 56;   // size the fold to the reel
+    stage = reel.getBoundingClientRect().bottom - box.getBoundingClientRect().top + 56;   // size the fold to the reel
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -88,9 +94,9 @@
 
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;   // still figure
 
-  if (matchMedia("(hover: hover)").matches) {
+  if (mouse) {
     addEventListener("pointermove", (e) => {
-      if (scrollY > canvas.offsetHeight) return;                        // off screen
+      if (e.pointerType === "touch" || scrollY > canvas.offsetHeight) return;   // a finger, or off screen
       goal.x = (e.clientX / innerWidth) * 2 - 1;
       goal.y = (e.clientY / innerHeight) * 2 - 1;
       if (px !== null) goal.energy = Math.min(1, goal.energy + Math.hypot(e.clientX - px, e.clientY - py) / 500);
@@ -105,12 +111,5 @@
     const dim = () => { goal.light = DIM; goal.energy = 0; wake(); };
     reel.addEventListener("pointerenter", dim);
     document.documentElement.addEventListener("pointerleave", dim);     // a fast jump straight into the player
-  } else {
-    addEventListener("scroll", () => {
-      const p = Math.min(1, scrollY / stage);
-      goal.x = p * 1.2;
-      goal.y = -p * 0.6;
-      wake();
-    }, { passive: true });
   }
 })();

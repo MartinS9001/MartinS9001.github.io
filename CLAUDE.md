@@ -26,6 +26,7 @@ Priorities, in order:
 - `styles.css`: design tokens at the top (`:root`). The look is the Weird Sh*t identity
   (private repo `WEIRD_SH-T_Workflows`, `brand/`), shared with the `_WS` versions of Marcin's CV. See "Style" below.
 - `fold.js`: the interactive line figure behind the showreel (small, no dependencies; the only script).
+  On touch screens it draws once and CSS slides it (`.fold.drift`); never redraw it on scroll, phones stutter.
 - `assets/`: media (video, audio, images) and the favicon.
 
 ## Style
