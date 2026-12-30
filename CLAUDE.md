@@ -78,7 +78,8 @@ Confirmed so far:
   MIT, on Hugging Face; video `G2vadGpuzAg`. It is the lead project (`<article class="card lead">`, full width, video beside text).
 - The RAVE tile was removed from Featured work at Marcin's request.
 - Showreel embedded in the hero: YouTube `aQDyPoWvkX8`.
-- CV is public at `assets/Marcin_Sobczak_CV.pdf` (Marcin chose to publish it, phone and email included).
+- CV is public at `assets/Marcin_Sobczak_CV.pdf` with the email but never the phone number (Marcin's decision).
+  Built with `python build_ws.py --web` in the CV folder; do not copy another CV PDF here.
 
 ## Open TODOs (ask Marcin for the material)
 - [ ] Voltage Modular: screenshots.
