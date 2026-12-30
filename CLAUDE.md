@@ -64,7 +64,7 @@ Confirmed so far:
   Valor Mortis (One More Level; senior sound designer, released 10.2026),
   Tainted Grail: The Fall of Avalon (Awaken Realms; contract, additional creatures and enemies, released 05.2025).
 - Writing/talks: three Audiokinetic blog articles (Metal Eden weapons, Metal Eden mix, Valor Mortis firearms and creature vocals), Wwise Up On Air speaker.
-- Repos: ReaJSFX (incl. OnsetRRSampler), VSTs (SquashCompressor), DD2025_SurfingThruLatentSpaces, Processing_sketches.
+- Repos: ReaJSFX (incl. OnsetRRSampler), VSTs (SquashCompressor), DD2025_SurfingThruLatentSpaces, SquaresInTheGarden.
 - Voltage Modular modules (Java, custom DSP) sold in the Cherry Audio store under the "Weird Sh*t"
   manufacturer page: Dimensions, Perlin Noise, Rezon, Grinder. Code: VoltageModular repo.
 - Touch Grain: granular PSOLA patch in plugdata with XY controls (repo `TouchGrain`).
@@ -76,6 +76,8 @@ Confirmed so far:
 - WS Cinematic Glitch LoRA: Stable Audio 3 (SA3-Medium) LoRA trained on Marcin's own data set with Underfit by Dadabots;
   the data set includes sounds from the Cinematic Glitch library (Gumroad: TR-505 through analog pedals and plugins).
   MIT, on Hugging Face; video `G2vadGpuzAg`. It is the lead project (`<article class="card lead">`, full width, video beside text).
+- Squares in the Garden: live gallery of Marcin's Processing sketches (repo `SquaresInTheGarden`, own GitHub Pages site).
+  Always the last featured project, full width like the lead. It replaced the Lab link to `Processing_sketches` (Marcin's request; do not link that repo).
 - The RAVE tile was removed from Featured work at Marcin's request.
 - Showreel embedded in the hero: YouTube `aQDyPoWvkX8`.
 - CV is public at `assets/Marcin_Sobczak_CV.pdf` with the email but never the phone number (Marcin's decision).
